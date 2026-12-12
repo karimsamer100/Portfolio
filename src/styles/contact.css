@@ -14,6 +14,7 @@
 .links>*:hover .ic,.links>*:focus-within .ic{border-color:var(--blue-lit);color:var(--blue-lit)}
 .links .k{color:var(--mute-i)}
 .links a,.links .v{font:700 clamp(1.1rem,2vw,1.5rem)/1.2 var(--display);font-stretch:85%;text-decoration:none;overflow-wrap:anywhere}
+.links .v{font-size:clamp(1rem,1.55vw,1.3rem);overflow-wrap:normal}
 .links a:hover{color:var(--blue-lit)}
 .copy{justify-self:start;background:none;border:1px solid var(--rule-i);color:var(--mute-i);font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;cursor:pointer;border-radius:2px}
 .copy:hover{color:var(--paper);border-color:var(--paper)}

@@ -6,5 +6,5 @@ export const site = {
   github: 'https://github.com/karimsamer100',
   githubRepos: 'https://github.com/karimsamer100?tab=repositories',
   linkedin: 'https://www.linkedin.com/in/karim-samer-5965672b2/',
-  cv: 'https://drive.google.com/file/d/1kOCpw3oRLeqkp9l029VF2GTorJkdKF5B/view?usp=sharing',
+  cv: 'https://drive.google.com/file/d/1mnnPJxum0sOK3iSTkrodA1I2yEziHQOo/view',
 } as const;

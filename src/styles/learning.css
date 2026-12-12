@@ -40,3 +40,8 @@
 .cv-dots{display:flex;gap:6px}
 .cv-dots i{width:6px;height:6px;border-radius:50%;background:var(--rule-p)}
 .cv-dots i.on{background:var(--blue)}
+
+.cv-card .in .det{font:500 clamp(.8rem,1.4vw,.95rem)/1.4 var(--mono);color:var(--ink)}
+.cv-verify{justify-self:start;text-decoration:none;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.cv-verify:hover{text-decoration:underline}
+.cv-verify[hidden]{display:none}

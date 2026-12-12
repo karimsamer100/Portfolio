@@ -277,9 +277,9 @@ test.describe('credentials', () => {
     await page.goto('/');
     await page.waitForTimeout(2300);
     const tiles = page.locator('#shelves .tile');
-    await expect(tiles).toHaveCount(8);
-    await tiles.nth(2).scrollIntoViewIfNeeded();
-    await tiles.nth(2).click();
+    await expect(tiles).toHaveCount(9);
+    await tiles.nth(3).scrollIntoViewIfNeeded();
+    await tiles.nth(3).click();
     const viewer = page.locator('#cviewer');
     await expect(viewer).toBeVisible();
     await expect(page.locator('#cvTitle')).toHaveText('Responsible Innovation & Trustworthy AI');
@@ -288,7 +288,22 @@ test.describe('credentials', () => {
     await expect(page.locator('#cvTitle')).toHaveText('Machine Learning Engineer track');
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
-    await expect(tiles.nth(3)).toBeFocused();
+    await expect(tiles.nth(4)).toBeFocused();
+  });
+
+  test('Coursera certificates link to their verification page; IELTS shows scores, never a scan', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(2300);
+    await page.locator('#shelves .tile').first().click();
+    await expect(page.locator('#cvTitle')).toHaveText('Applied Machine Learning in Python');
+    await expect(page.locator('#cvVerify')).toHaveAttribute('href', 'https://coursera.org/verify/ISG1QZXWRCOT');
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('#cvTitle')).toHaveText('IELTS Academic 7.5');
+    await expect(page.locator('#cvVerify')).toBeHidden();
+    const card = page.locator('.cv-card[aria-hidden="false"]');
+    await expect(card.locator('img')).toHaveCount(0);
+    await expect(card).toContainText('Listening 8');
+    await expect(page.locator('#shelves')).not.toContainText('Machine Learning Specialization');
   });
 
   test('certificate viewer keeps Tab focus inside its active dialog', async ({ page }) => {
@@ -312,7 +327,7 @@ test.describe('credentials', () => {
     await stage.dispatchEvent('pointerdown', { clientX: 300 });
     await stage.dispatchEvent('pointercancel');
     await stage.dispatchEvent('pointerup', { clientX: 100 });
-    await expect(page.locator('#cvTitle')).toHaveText('Machine Learning Specialization');
+    await expect(page.locator('#cvTitle')).toHaveText('Applied Machine Learning in Python');
   });
 
   test('SirenGrid chapter loads its map lazily', async ({ page }) => {

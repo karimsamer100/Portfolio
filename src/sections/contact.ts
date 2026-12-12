@@ -1,4 +1,4 @@
-import { $, reducedMotion } from '../lib/dom';
+import { $, esc, reducedMotion } from '../lib/dom';
 import { clamp, easeOut } from '../lib/math';
 import { onFrame } from '../lib/scroll-engine';
 import { site } from '../content/site';
@@ -11,7 +11,8 @@ export function initContact() {
   const line = document.getElementById('endPath') as unknown as SVGPathElement;
   const idleLabel = copy.textContent ?? 'Copy address';
   let resetTimer = 0;
-  mail.textContent = site.email;
+  // Break only after the @ so a narrow column never splits the address mid-word.
+  mail.innerHTML = esc(site.email).replace('@', '@<wbr>');
   copy.setAttribute('aria-live', 'polite');
   line.style.strokeDasharray = '1';
 

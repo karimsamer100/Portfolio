@@ -52,14 +52,14 @@ supported, so export the first page as PNG or JPG.
 
 | Certificate | File |
 |---|---|
-| Machine Learning Specialization · DeepLearning.AI | `src/assets/photos/certificates/ml-specialization.jpg` |
+| Applied Machine Learning in Python · University of Michigan | `src/assets/photos/certificates/applied-ml-michigan.jpg` |
+| PyTorch: Fundamentals · DeepLearning.AI | `src/assets/photos/certificates/pytorch-fundamentals.jpg` |
 | Intro to Deep Learning & Neural Networks · IBM | `src/assets/photos/certificates/ibm-deep-learning.jpg` |
 | Responsible Innovation & Trustworthy AI · SAS | `src/assets/photos/certificates/sas-trustworthy-ai.jpg` |
 | Machine Learning Engineer track · Microsoft / DEPI | `src/assets/photos/certificates/microsoft-ml-engineer.jpg` |
 | HCIA-Big Data · Huawei | `src/assets/photos/certificates/huawei-hcia-big-data.jpg` |
 | Cloud Foundations · AWS Academy | `src/assets/photos/certificates/aws-cloud-foundations.jpg` |
 | Automation Developer Associate Training · UiPath | `src/assets/photos/certificates/uipath-automation.jpg` |
-| IELTS 7.5 | `src/assets/photos/certificates/ielts.jpg` |
 
 Before uploading, hide anything private on a certificate (ID numbers, date of birth,
 candidate numbers, the IELTS TRF number).

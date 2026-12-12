@@ -17,7 +17,6 @@ export interface Project {
   repo: string;
 }
 
-const ROLE_TODO = { label: "Karim's role", text: 'To confirm with Karim before launch.', todo: true };
 
 export const projects: Project[] = [
   {
@@ -73,7 +72,7 @@ export const projects: Project[] = [
       { label: 'Built with', text: 'Python, FastAPI, ChromaDB, all-MiniLM embeddings, Ollama running qwen2.5:1.5b on each worker, ngrok between machines.' },
       { label: 'What it does', text: 'Thread-safe task queue, three routing strategies, heartbeat health checks, and failed tasks re-queued up to three times.' },
       { label: 'Evidence', text: 'Benchmarks at 50, 100, 500 and 1,000 concurrent requests, reported in the project README and report.' },
-      ROLE_TODO,
+      { label: "Karim's role", text: 'Team project.' },
     ],
     repo: 'https://github.com/karimsamer100/Distributed-Rag-Project',
   },
@@ -92,7 +91,7 @@ export const projects: Project[] = [
       { label: 'Built with', text: 'Python, sentence-transformers all-MiniLM-L6-v2, FAISS, FastAPI, Docker, Railway, optional MLflow tracking.' },
       { label: 'Data', text: 'About 123,000 AmazonHelp support pairs, cleaned and categorised. The public demo uses a 20,000-row index.' },
       { label: 'Evidence', text: 'Health, metrics and dashboard endpoints, an evaluation script, and docs for deployment, security and retraining.' },
-      ROLE_TODO,
+      { label: "Karim's role", text: 'Solo project.' },
     ],
     repo: 'https://github.com/karimsamer100/Customer-Support-RAG-Powered-Intelligent-Chatbot',
   },
@@ -110,7 +109,7 @@ export const projects: Project[] = [
     facts: [
       { label: 'Built with', text: 'Python and NumPy only for the models; pandas and Matplotlib for data and figures. Packaged with Docker.' },
       { label: 'What it does', text: 'Binary and ten-class pipelines, cross-validation, regularisation analysis and learning curves.' },
-      ROLE_TODO,
+      { label: "Karim's role", text: 'Solo project.' },
     ],
     repo: 'https://github.com/karimsamer100/MNIST-Classification-ML-Project',
   },

@@ -24,7 +24,7 @@ export function initLearning() {
       if (c.group !== g) return;
       const tile = h('button', 'tile');
       tile.setAttribute('type', 'button');
-      tile.innerHTML = `<span class="mark" aria-hidden="true">${esc(c.mark)}</span><span><b>${esc(c.title)}</b><span>${esc(c.issuer)}${c.date ? ` · ${esc(c.date)}` : ''}</span><span class="open mono">View certificate →</span></span>`;
+      tile.innerHTML = `<span class="mark" aria-hidden="true">${esc(c.mark)}</span><span><b>${esc(c.title)}</b><span>${esc(c.issuer)}${c.date ? ` · ${esc(c.date)}` : ''}</span><span class="open mono">${c.image ? 'View certificate' : 'View details'} →</span></span>`;
       tile.addEventListener('click', (e) => open(i, e.detail ? e : null, tile));
       shelf.append(tile);
       tiles[i] = tile;
@@ -36,7 +36,7 @@ export function initLearning() {
     const card = h('div', 'cv-card');
     card.innerHTML = c.image
       ? `<img src="${c.image}" alt="${esc(c.title)} certificate, ${esc(c.issuer)}" loading="lazy" decoding="async">`
-      : `<div class="in"><small class="mono">${esc(c.issuer)}</small><b>${esc(c.title)}</b>${c.date ? `<small class="mono">${esc(c.date)}</small>` : ''}${previewEnabled ? '<i class="mono">Certificate scan goes here</i>' : ''}</div>`;
+      : `<div class="in"><small class="mono">${esc(c.issuer)}</small><b>${esc(c.title)}</b>${c.detail ? `<span class="det">${esc(c.detail)}</span>` : ''}${c.date ? `<small class="mono">${esc(c.date)}</small>` : ''}${previewEnabled && !c.detail ? '<i class="mono">Certificate scan goes here</i>' : ''}</div>`;
     stage.append(card);
     return card;
   });
@@ -59,6 +59,9 @@ export function initLearning() {
     const c = credentials[current];
     $('cvTitle').textContent = c.title;
     $('cvMeta').textContent = c.issuer + (c.date ? ` · ${c.date}` : '');
+    const verify = $('cvVerify') as HTMLAnchorElement;
+    verify.hidden = !c.verify;
+    if (c.verify) verify.href = c.verify;
     $('cvIdx').textContent = `${String(current + 1).padStart(2, '0')} / ${String(credentials.length).padStart(2, '0')}`;
     dots.forEach((d, i) => d.classList.toggle('on', i === current));
   }

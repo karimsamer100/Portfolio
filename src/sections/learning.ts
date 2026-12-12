@@ -1,4 +1,5 @@
 import { $, esc, h, reducedMotion } from '../lib/dom';
+import { guardFocus, setPageInert, trapFocus } from '../lib/modal';
 import { previewEnabled } from '../lib/photo-slot';
 import { credentials } from '../content/credentials';
 
@@ -11,7 +12,6 @@ export function initLearning() {
   const shelves = $('shelves');
   const viewer = $('cviewer');
   const stage = $('cvStage');
-  const main = $('main');
   const tiles: HTMLElement[] = [];
   let current = 0;
   let opener: HTMLElement | null = null;
@@ -75,7 +75,7 @@ export function initLearning() {
     origin = from ? { x: from.clientX, y: from.clientY } : { x: r.left + 24, y: r.top + r.height / 2 };
     viewer.hidden = false;
     document.documentElement.style.overflow = 'hidden';
-    main.inert = true;
+    setPageInert(true);
     show();
     if (!reducedMotion) {
       viewer.style.transition = 'none';
@@ -91,7 +91,7 @@ export function initLearning() {
     const done = () => {
       viewer.hidden = true;
       document.documentElement.style.overflow = '';
-      main.inert = false;
+      setPageInert(false);
       (tiles[current] ?? opener)?.focus({ preventScroll: true });
     };
     if (reducedMotion) return done();
@@ -103,14 +103,17 @@ export function initLearning() {
   $('cvPrev').addEventListener('click', () => go(-1));
   $('cvNext').addEventListener('click', () => go(1));
   viewer.addEventListener('keydown', (e) => {
+    trapFocus(e, viewer);
     if (e.key === 'Escape') close();
     else if (e.key === 'ArrowRight') go(1);
     else if (e.key === 'ArrowLeft') go(-1);
   });
+  document.addEventListener('focusin', (e) => guardFocus(e, viewer, $('cvClose')));
   let downX: number | null = null;
   stage.addEventListener('pointerdown', (e) => (downX = e.clientX));
   stage.addEventListener('pointerup', (e) => {
     if (downX !== null && Math.abs(e.clientX - downX) > 40) go(e.clientX < downX ? 1 : -1);
     downX = null;
   });
+  stage.addEventListener('pointercancel', () => (downX = null));
 }

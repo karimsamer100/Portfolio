@@ -28,6 +28,7 @@ export function drrepo(): Chapter {
   let beat: (p: number) => number;
   let shots: HTMLElement[] = [];
   let cap: HTMLElement;
+  let architectureOverflow = 0;
   return {
     mount(copy, visual) {
       beat = mountBeats(copy, BEATS);
@@ -40,6 +41,16 @@ export function drrepo(): Chapter {
         <span class="mono muted shot-cap"></span>`;
       shots = [...visual.querySelectorAll<HTMLElement>('.shot')];
       cap = visual.querySelector('.shot-cap')!;
+      const architectureShot = shots[4];
+      const architectureImage = architectureShot.firstElementChild as HTMLElement;
+      const measureArchitecture = () => {
+        architectureOverflow = Math.max(0, architectureImage.offsetHeight - architectureShot.clientHeight);
+      };
+      architectureImage.addEventListener('load', measureArchitecture);
+      if ((architectureImage as HTMLImageElement).complete) measureArchitecture();
+      const resizeObserver = new ResizeObserver(measureArchitecture);
+      resizeObserver.observe(architectureShot);
+      resizeObserver.observe(architectureImage);
     },
     update(p) {
       const i = beat(p);
@@ -48,7 +59,7 @@ export function drrepo(): Chapter {
         s.classList.toggle('on', k === i);
         const img = s.firstElementChild as HTMLElement;
         const [, , z, x, y] = SHOTS[k];
-        if (k === 4) img.style.transform = `translateY(${-Math.max(0, img.offsetHeight - s.clientHeight) * easeInOut(local)}px)`;
+        if (k === 4) img.style.transform = `translateY(${-architectureOverflow * easeInOut(local)}px)`;
         else img.style.transform = k === i ? `scale(${z}) translate(${x}%,${y}%)` : '';
       });
       cap.textContent = `Real capture · ${CAPS[i]} · DrRepo auditing its own repository`;

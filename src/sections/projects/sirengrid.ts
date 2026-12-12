@@ -31,6 +31,7 @@ export function sirengrid(): Chapter {
   let svg: SVGSVGElement;
   let eta: Text;
   let flow: HTMLElement[] = [];
+  let status: HTMLElement;
   let m: ReturnType<typeof draw> | null = null;
   let loading = false;
   let last = 0;
@@ -129,19 +130,28 @@ export function sirengrid(): Chapter {
       copy.insertAdjacentHTML('beforeend', '<div class="big eta">0:00<small>ETA to incident</small></div><span class="mono muted credit">Code Titans · IMPACT ECU 2026</span>');
       eta = copy.querySelector('.eta')!.firstChild as Text;
       visual.innerHTML = `<div class="map"><svg role="img" aria-label="Map of Nasr City with an illustrative emergency response: an incident, the ambulance route, a hospital pre-alert and a replanned route around a closed road."></svg></div>
+        <span class="mono muted map-status" role="status" aria-live="polite"></span>
         <span class="mono muted osm">Illustrative scenario · road data © OpenStreetMap contributors</span>`;
       svg = visual.querySelector('svg')!;
+      status = visual.querySelector('.map-status')!;
     },
     activate() {
       if (m || loading) return;
       loading = true;
       fetch(mapUrl)
-        .then((r) => r.json() as Promise<MapData>)
+        .then((r) => {
+          if (!r.ok) throw new Error(`Map request failed with ${r.status}`);
+          return r.json() as Promise<MapData>;
+        })
         .then((d) => {
           m = draw(d);
+          status.textContent = '';
           render(last);
         })
-        .catch(() => (loading = false));
+        .catch(() => {
+          loading = false;
+          status.textContent = 'Map unavailable. The project details remain available.';
+        });
     },
     update(p) {
       last = p;

@@ -9,19 +9,28 @@ export function initContact() {
   const copy = $('copyMail');
   const section = $('contact');
   const line = document.getElementById('endPath') as unknown as SVGPathElement;
+  const idleLabel = copy.textContent ?? 'Copy address';
+  let resetTimer = 0;
   mail.textContent = site.email;
+  copy.setAttribute('aria-live', 'polite');
   line.style.strokeDasharray = '1';
+
+  function feedback(message: string) {
+    copy.textContent = message;
+    clearTimeout(resetTimer);
+    resetTimer = window.setTimeout(() => (copy.textContent = idleLabel), 2000);
+  }
 
   copy.addEventListener('click', () => {
     navigator.clipboard.writeText(site.email).then(
-      () => (copy.textContent = 'Copied'),
+      () => feedback('Copied'),
       () => {
         const range = document.createRange();
         range.selectNodeContents(mail);
         const sel = getSelection();
         sel?.removeAllRanges();
         sel?.addRange(range);
-        copy.textContent = 'Selected, press copy';
+        feedback('Selected, press copy');
       },
     );
   });

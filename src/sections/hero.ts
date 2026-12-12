@@ -24,6 +24,7 @@ export function initHero() {
   let H = 0;
 
   initSlot(portrait, photos.hero, 'Preview the hero with a portrait');
+  portrait.querySelector('img')?.setAttribute('fetchpriority', 'high');
 
   function fit() {
     W = stage.clientWidth;

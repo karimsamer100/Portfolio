@@ -1,4 +1,5 @@
 import { $, esc, h, reducedMotion } from '../lib/dom';
+import { guardFocus, setPageInert, trapFocus } from '../lib/modal';
 import { addScene, renderRest, tick } from '../lib/scroll-engine';
 import { projects } from '../content/projects';
 import type { Chapter } from './projects/types';
@@ -24,14 +25,12 @@ export function initViewer() {
   const viewer = $('viewer');
   const close = $('vClose');
   const counter = $('vIdx');
-  const main = $('main');
   const articles: HTMLElement[] = [];
-  const chapters: Chapter[] = [];
+  const chapters: (Chapter | undefined)[] = [];
   let opener: HTMLElement | null = null;
   let origin = { x: innerWidth / 2, y: innerHeight / 2 };
 
   projects.forEach((p, i) => {
-    const chapter = CHAPTERS[p.id]();
     const article = h('article', 'proj');
     article.hidden = true;
     article.setAttribute('aria-labelledby', `p-${p.id}-t`);
@@ -55,21 +54,45 @@ export function initViewer() {
         <div class="ev"><a href="${p.repo}" target="_blank" rel="noopener">Repository ↗</a></div>
         <button class="next" type="button"><span class="mono">Next project</span><b>${esc(next.name)} →</b></button>
       </div>`;
-    const stage = article.querySelector<HTMLElement>('.p-stage')!;
-    const copy = article.querySelector<HTMLElement>('.w-copy')!;
-    const visual = article.querySelector<HTMLElement>('.visual')!;
-    chapter.mount(copy, visual);
-    chapters.push(chapter);
-    if (chapter.visualFirst) stage.prepend(visual);
     article.querySelector('.next')!.addEventListener('click', () => switchTo((i + 1) % projects.length));
-    addScene({ el: article.querySelector<HTMLElement>('.proj-scene')!, update: chapter.update, rest: 1 });
     viewer.append(article);
     articles.push(article);
   });
 
+  function mountChapter(i: number) {
+    const existing = chapters[i];
+    if (existing) return existing;
+    const article = articles[i];
+    const stage = article.querySelector<HTMLElement>('.p-stage')!;
+    const copy = article.querySelector<HTMLElement>('.w-copy')!;
+    const visual = article.querySelector<HTMLElement>('.visual')!;
+    try {
+      const chapter = CHAPTERS[projects[i].id]();
+      chapter.mount(copy, visual);
+      if (chapter.visualFirst) stage.prepend(visual);
+      addScene({ el: article.querySelector<HTMLElement>('.proj-scene')!, update: chapter.update, rest: 1 });
+      chapters[i] = chapter;
+      return chapter;
+    } catch (error) {
+      copy.classList.remove('beat-copy');
+      copy.querySelectorAll(':scope > :not(.lbl):not(.w-title):not(.w-sub)').forEach((node) => node.remove());
+      visual.className = 'visual';
+      visual.removeAttribute('aria-hidden');
+      visual.removeAttribute('style');
+      visual.replaceChildren();
+      visual.insertAdjacentHTML(
+        'beforeend',
+        '<p class="chapter-fallback mono" role="status">This project chapter could not load. Close it and try again.</p>',
+      );
+      console.error(`Unable to mount project chapter "${projects[i].id}"`, error);
+      return undefined;
+    }
+  }
+
   function show(i: number) {
+    const chapter = mountChapter(i);
     articles.forEach((a, j) => (a.hidden = j !== i));
-    chapters[i].activate?.();
+    chapter?.activate?.();
     counter.textContent = `${String(i + 1).padStart(2, '0')} / ${String(articles.length).padStart(2, '0')}`;
     viewer.setAttribute('aria-label', projects[i].name);
     viewer.scrollTop = 0;
@@ -82,7 +105,7 @@ export function initViewer() {
     origin = from ? { x: from.clientX, y: from.clientY } : { x: innerWidth / 2, y: innerHeight / 2 };
     viewer.hidden = false;
     document.documentElement.style.overflow = 'hidden';
-    main.inert = true;
+    setPageInert(true);
     show(i);
     if (!reducedMotion) {
       viewer.style.transition = 'none';
@@ -98,7 +121,7 @@ export function initViewer() {
     const done = () => {
       viewer.hidden = true;
       document.documentElement.style.overflow = '';
-      main.inert = false;
+      setPageInert(false);
       opener?.focus({ preventScroll: true });
     };
     if (reducedMotion) return done();
@@ -118,6 +141,8 @@ export function initViewer() {
   }
 
   close.addEventListener('click', shut);
+  viewer.addEventListener('keydown', (e) => trapFocus(e, viewer));
+  document.addEventListener('focusin', (e) => guardFocus(e, viewer, close));
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !viewer.hidden) shut();
   });

@@ -97,7 +97,9 @@ export function supportRag(): Chapter {
       qtext = visual.querySelector('.query span')!;
       topk = visual.querySelector('.topk')!;
       const canvas = visual.querySelector('canvas')!;
-      ctx = canvas.getContext('2d')!;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('2D canvas is unavailable');
+      ctx = context;
       W = canvas.width;
       H = canvas.height;
 

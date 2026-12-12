@@ -33,6 +33,7 @@ export function initExperience() {
     const vw = stage.clientWidth;
     const vh = stage.clientHeight;
     const mobile = vw < 640;
+    const compact = vh <= 600;
     gap = Math.max(mobile ? vw * 0.74 : vw * 0.3, 280);
     start = vw * (mobile ? 0.12 : 0.42);
     const lineY = vh * (mobile ? 0.6 : 0.58);
@@ -49,7 +50,7 @@ export function initExperience() {
 
     experience.forEach((s, i) => {
       const x = start + gap * i;
-      const stem = mobile ? 28 : 44;
+      const stem = mobile ? 28 : compact ? 18 : 44;
       const up = i % 2 === 0;
       if (s.year) {
         const y = h('span', 'yr', s.year);

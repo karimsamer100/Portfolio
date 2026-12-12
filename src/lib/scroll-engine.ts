@@ -15,10 +15,9 @@ const scenes: Scene[] = [];
 const extras: (() => void)[] = [];
 let queued = false;
 
-export function progressOf(el: HTMLElement) {
-  const r = el.getBoundingClientRect();
+export function progressOf(el: HTMLElement, rect = el.getBoundingClientRect()) {
   const travel = el.offsetHeight - innerHeight;
-  return travel <= 0 ? (r.top <= 0 ? 1 : 0) : clamp(-r.top / travel);
+  return travel <= 0 ? (rect.top <= 0 ? 1 : 0) : clamp(-rect.top / travel);
 }
 
 export function addScene(scene: Scene) {
@@ -36,7 +35,7 @@ export function tick() {
     if (s.el.getClientRects().length === 0) continue; // hidden (e.g. closed project)
     const r = s.el.getBoundingClientRect();
     if (r.bottom < -innerHeight * 0.2 || r.top > innerHeight * 1.2) continue;
-    s.update(progressOf(s.el));
+    s.update(progressOf(s.el, r));
   }
   extras.forEach((fn) => fn());
 }

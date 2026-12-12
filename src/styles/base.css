@@ -3,7 +3,7 @@ html{background:var(--ink)}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--blue-lit);outline-offset:4px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;box-shadow:0 0 0 2px var(--paper)}
 .mono{font:500 .72rem/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .ar{font-family:var(--arabic);font-weight:700}
 .pad{padding-left:var(--gl);padding-right:var(--gr)}

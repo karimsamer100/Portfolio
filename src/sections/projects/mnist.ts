@@ -54,14 +54,17 @@ export function mnist(): Chapter {
       visual.classList.add('pixel');
       visual.setAttribute('aria-hidden', 'true');
       visual.innerHTML = `<canvas width="560" height="560"></canvas><svg viewBox="0 0 280 280"><path pathLength="1" d="${DIGIT_PATH}"/></svg>`;
-      gx = visual.querySelector('canvas')!.getContext('2d')!;
+      const gridContext = visual.querySelector('canvas')!.getContext('2d');
+      if (!gridContext) throw new Error('2D canvas is unavailable');
+      gx = gridContext;
       digit = visual.querySelector('path')!;
       digit.style.strokeDasharray = '1';
 
       // Rasterise the stroke to 28×28 coverage values, as MNIST would see it.
       const off = document.createElement('canvas');
       off.width = off.height = 280;
-      const ox = off.getContext('2d', { willReadFrequently: true })!;
+      const ox = off.getContext('2d', { willReadFrequently: true });
+      if (!ox) throw new Error('2D canvas is unavailable');
       ox.lineWidth = 24;
       ox.lineCap = ox.lineJoin = 'round';
       ox.stroke(new Path2D(DIGIT_PATH));

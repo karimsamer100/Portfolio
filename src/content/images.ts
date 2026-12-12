@@ -23,3 +23,18 @@ export const imageAt = (dir: string, base: string) => entries.find((e) => e.dir 
 /** All images in `dir`, in file-name order (1, 2, 10 sort naturally). */
 export const imagesIn = (dir: string) =>
   entries.filter((e) => e.dir === norm(dir)).sort((a, b) => a.base.localeCompare(b.base, undefined, { numeric: true }));
+
+/**
+ * Small WebP copies of the Experience photos (400 px wide), made once from the originals so the
+ * timeline never downloads full camera files for 132 px cards. A photo without a thumbnail
+ * falls back to its original, so dropping in a new photo still works.
+ */
+const thumbs = import.meta.glob<string>('../assets/thumbs/**/*.webp', { eager: true, import: 'default' });
+const thumbIndex = new Map(
+  Object.entries(thumbs).map(([path, url]) => {
+    const rel = path.replace('../assets/thumbs/', '').replace(/\.webp$/, '');
+    const slash = rel.lastIndexOf('/');
+    return [`${norm(rel.slice(0, slash))}/${rel.slice(slash + 1).toLowerCase()}`, url];
+  }),
+);
+export const thumbOr = (dir: string, base: string, fallback: string) => thumbIndex.get(`${norm(dir)}/${base}`) ?? fallback;

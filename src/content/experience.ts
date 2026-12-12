@@ -1,4 +1,4 @@
-import { imagesIn } from './images';
+import { imagesIn, thumbOr } from './images';
 
 export interface ExperienceStop {
   /** Folder name under src/assets/photos/experience/ for this stop's images. */
@@ -29,8 +29,8 @@ const slots = (key: string, org: string, kinds: string) => {
   if (found.length)
     return found.map((f, i) =>
       f.base.startsWith('cert')
-        ? { src: f.url, kind: 'certificate' as const, alt: `${org} certificate` }
-        : { src: f.url, kind: 'photo' as const, alt: `${org}, photo ${i + 1}` },
+        ? { src: thumbOr(`experience/${key}`, f.base, f.url), kind: 'certificate' as const, alt: `${org} certificate` }
+        : { src: thumbOr(`experience/${key}`, f.base, f.url), kind: 'photo' as const, alt: `${org}, photo ${i + 1}` },
     );
   return [...kinds].map((k, i) =>
     k === 'c'

@@ -12,6 +12,7 @@ import './styles/reduced-motion.css';
 
 import { reducedMotion } from './lib/dom';
 import { previewEnabled } from './lib/photo-slot';
+import { openInitialRoute } from './lib/route';
 import { renderRest, tick, watch } from './lib/scroll-engine';
 import { initChrome } from './sections/chrome';
 import { initHero } from './sections/hero';
@@ -72,4 +73,5 @@ const fontsReady = document.fonts
 fontsReady.then(() => {
   layout();
   hero.intro(render);
+  openInitialRoute();
 });

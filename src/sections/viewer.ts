@@ -1,5 +1,6 @@
 import { $, esc, h, reducedMotion } from '../lib/dom';
 import { guardFocus, setPageInert, trapFocus } from '../lib/modal';
+import { viewerRoute } from '../lib/route';
 import { addScene, renderRest, tick } from '../lib/scroll-engine';
 import { projects } from '../content/projects';
 import type { Chapter } from './projects/types';
@@ -29,6 +30,17 @@ export function initViewer() {
   const chapters: (Chapter | undefined)[] = [];
   let opener: HTMLElement | null = null;
   let origin = { x: innerWidth / 2, y: innerHeight / 2 };
+  const route = viewerRoute(
+    'project',
+    (id) => {
+      const i = projects.findIndex((p) => p.id === id);
+      if (i < 0) return false;
+      if (viewer.hidden) open(i, null);
+      else show(i);
+      return true;
+    },
+    () => shut(),
+  );
 
   projects.forEach((p, i) => {
     const article = h('article', 'proj');
@@ -95,6 +107,7 @@ export function initViewer() {
     chapter?.activate?.();
     counter.textContent = `${String(i + 1).padStart(2, '0')} / ${String(articles.length).padStart(2, '0')}`;
     viewer.setAttribute('aria-label', projects[i].name);
+    route.opened(projects[i].id);
     viewer.scrollTop = 0;
     if (reducedMotion) renderRest();
     else tick();
@@ -140,11 +153,11 @@ export function initViewer() {
     }, 360);
   }
 
-  close.addEventListener('click', shut);
+  close.addEventListener('click', route.requestClose);
   viewer.addEventListener('keydown', (e) => trapFocus(e, viewer));
   document.addEventListener('focusin', (e) => guardFocus(e, viewer, close));
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !viewer.hidden) shut();
+    if (e.key === 'Escape' && !viewer.hidden) route.requestClose();
   });
   return { open, viewer };
 }

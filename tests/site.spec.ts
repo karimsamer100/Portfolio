@@ -28,6 +28,39 @@ test.describe('portfolio', () => {
     expect(await page.content()).not.toMatch(/\+20|557\s?7218/);
   });
 
+  test('no internal placeholder copy is published', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(2300);
+    const text = await page.evaluate(() => document.body.textContent ?? '');
+    expect(text).not.toMatch(/to confirm|todo|lorem/i);
+  });
+
+  test('a project chapter has its own link, and Back closes it', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(2300);
+    await page.locator('.row').first().click();
+    const viewer = page.locator('#viewer');
+    await expect(viewer).toBeVisible();
+    await expect(page).toHaveURL(/#project\/drrepo$/);
+    await page.locator('#viewer .next').first().click();
+    await expect(page).toHaveURL(/#project\/sirengrid$/);
+    await page.goBack();
+    await expect(viewer).toBeHidden();
+    await expect(page).not.toHaveURL(/#project/);
+  });
+
+  test('opening a project or certificate link lands inside its viewer', async ({ page }) => {
+    await page.goto('/#project/mnist');
+    await expect(page.locator('#viewer')).toBeVisible();
+    await expect(page.locator('#viewer')).toHaveAttribute('aria-label', 'MNIST from scratch');
+    await page.locator('#vClose').click();
+    await expect(page.locator('#viewer')).toBeHidden();
+    await expect(page).not.toHaveURL(/#project/);
+    await page.goto('/#certificate/pytorch-fundamentals');
+    await expect(page.locator('#cviewer')).toBeVisible();
+    await expect(page.locator('#cvTitle')).toHaveText('PyTorch: Fundamentals');
+  });
+
   test('project rows open chapters and Escape restores focus', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(2300);

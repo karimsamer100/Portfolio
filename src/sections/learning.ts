@@ -1,6 +1,7 @@
 import { $, esc, h, reducedMotion } from '../lib/dom';
 import { guardFocus, setPageInert, trapFocus } from '../lib/modal';
 import { previewEnabled } from '../lib/photo-slot';
+import { viewerRoute } from '../lib/route';
 import { credentials } from '../content/credentials';
 
 /**
@@ -16,6 +17,20 @@ export function initLearning() {
   let current = 0;
   let opener: HTMLElement | null = null;
   let origin = { x: innerWidth / 2, y: innerHeight / 2 };
+  const route = viewerRoute(
+    'certificate',
+    (key) => {
+      const i = credentials.findIndex((c) => c.key === key);
+      if (i < 0) return false;
+      if (viewer.hidden) open(i, null, tiles[i]);
+      else {
+        current = i;
+        show();
+      }
+      return true;
+    },
+    () => close(),
+  );
 
   const groups = [...new Set(credentials.map((c) => c.group))];
   for (const g of groups) {
@@ -64,6 +79,7 @@ export function initLearning() {
     if (c.verify) verify.href = c.verify;
     $('cvIdx').textContent = `${String(current + 1).padStart(2, '0')} / ${String(credentials.length).padStart(2, '0')}`;
     dots.forEach((d, i) => d.classList.toggle('on', i === current));
+    route.opened(c.key);
   }
 
   const go = (step: number) => {
@@ -102,12 +118,12 @@ export function initLearning() {
     setTimeout(done, 780);
   }
 
-  $('cvClose').addEventListener('click', close);
+  $('cvClose').addEventListener('click', route.requestClose);
   $('cvPrev').addEventListener('click', () => go(-1));
   $('cvNext').addEventListener('click', () => go(1));
   viewer.addEventListener('keydown', (e) => {
     trapFocus(e, viewer);
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') route.requestClose();
     else if (e.key === 'ArrowRight') go(1);
     else if (e.key === 'ArrowLeft') go(-1);
   });

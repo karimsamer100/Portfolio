@@ -68,3 +68,10 @@ candidate numbers, the IELTS TRF number).
 
 Keep each file under about 500 KB (export as WebP or JPG quality ~80). Large originals slow
 the site down.
+
+## Experience thumbnails
+
+The timeline cards load small WebP copies from `src/assets/thumbs/experience/<stop>/`
+(400 px wide, same file name with `.webp`). A photo without a thumbnail still shows, using the
+original. After adding or replacing Experience photos, regenerate the thumbnails (any image
+tool: resize to 400 px wide, WebP quality ~78) or ask Claude to do it.

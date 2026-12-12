@@ -33,10 +33,10 @@ export function initAbout() {
     el: $('about'),
     rest: 1,
     update(p) {
-      const k = seg(p, 0.06, 0.5) * words.length;
+      const k = seg(p, 0.05, 0.44) * words.length;
       words.forEach((w, i) => (w.style.opacity = i < k ? '1' : '.14'));
       facts.forEach((f, i) => {
-        const t = easeOut(seg(p, 0.48 + i * 0.1, 0.66 + i * 0.1));
+        const t = easeOut(seg(p, 0.42 + i * 0.1, 0.58 + i * 0.1));
         f.style.opacity = String(t);
         f.style.transform = `translateY(${(1 - t) * 16}px)`;
       });

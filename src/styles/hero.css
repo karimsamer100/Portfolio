@@ -1,5 +1,5 @@
 /* hero */
-#hero{height:280vh;background:var(--paper)}
+#hero{height:300vh;background:var(--paper)}
 .hero-stage{background:var(--paper)}
 /* Colour cut-out portrait standing on the right, in front of the ink line and clear of the name.
    On phones it fills the space under the name and intro (sized in hero.ts). */

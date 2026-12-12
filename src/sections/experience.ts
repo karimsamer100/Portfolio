@@ -87,7 +87,7 @@ export function initExperience() {
       const q = p * (experience.length - 1);
       const i = Math.min(experience.length - 2, Math.floor(q));
       shift = Math.max(0, start - vw * 0.1 + gap * (i + easeInOut(clamp((q - i - 0.2) / 0.6))));
-    } else shift = (trackWidth - vw) * easeInOut(p);
+    } else shift = (trackWidth - vw) * (0.85 * p + 0.15 * easeInOut(p)); // mostly linear: even pace through the middle stops
     track.style.transform = `translateX(${-shift}px)`;
     line.style.strokeDashoffset = String(1 - clamp((shift + vw * 0.85) / trackWidth));
     let active = 0;

@@ -43,6 +43,5 @@ src/assets/sirengrid/      Nasr City map data, loaded only when the chapter open
 
 ## Open items before launch
 
-- Real photos: the hero cut-out portrait, experience photos and certificate scans.
-- Karim's own role in Distributed RAG, Support RAG and MNIST. The dossier shows "To confirm" until this is set.
-- An `og:image` social card and a final domain.
+- Pick the final address, set `VITE_SITE_URL` in `.env`, and deploy (see the hosting notes in the PR).
+- Optional: a cleaner hero cut-out portrait.

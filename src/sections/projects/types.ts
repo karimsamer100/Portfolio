@@ -14,6 +14,8 @@ export interface Chapter {
  */
 export function mountBeats(copy: HTMLElement, beats: [title: string, text: string][]) {
   copy.classList.add('beat-copy');
+  // Five paragraphs need more reading distance than the single-visual chapters.
+  copy.closest('.proj-scene')?.classList.add('long');
   const host = document.createElement('div');
   host.className = 'beats';
   host.setAttribute('aria-hidden', 'true');

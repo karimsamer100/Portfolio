@@ -73,12 +73,12 @@ export function initHero() {
     portrait.style.opacity = stage.classList.contains('ld') ? '' : String(1 - seg(p, 0.28, 0.34));
     portrait.style.transform = `${W < 640 ? 'translateX(50%) ' : ''}translateY(${pf * 100}%)`;
 
-    mid.style.opacity = String(seg(p, 0.3, 0.44) * (1 - seg(p, 0.56, 0.66)));
-    mid.style.transform = `translateY(calc(-50% + ${(1 - seg(p, 0.3, 0.48)) * 30}px))`;
+    mid.style.opacity = String(seg(p, 0.3, 0.42) * (1 - seg(p, 0.62, 0.7)));
+    mid.style.transform = `translateY(calc(-50% + ${(1 - seg(p, 0.3, 0.46)) * 30}px))`;
 
-    const g = easeIn(seg(p, 0.55, 0.97));
+    const g = easeIn(seg(p, 0.66, 0.98));
     path.style.strokeWidth = `${3 + g * Math.max(W, H) * 2.6}px`;
-    const c = seg(p, 0.62, 0.9);
+    const c = seg(p, 0.7, 0.94);
     path.style.stroke = `rgb(${mix(34, 12, c)},${mix(52, 14, c)},${mix(212, 18, c)})`;
     foot.style.opacity = String(1 - seg(p, 0.05, 0.2));
   }

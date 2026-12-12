@@ -1,5 +1,5 @@
 /* about: a short introduction and three numbered facts */
-#about{height:220vh;background:var(--ink);color:var(--paper)}
+#about{height:240vh;background:var(--ink);color:var(--paper)}
 .about-stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,80px);align-items:center;background:var(--ink);padding-top:80px;padding-bottom:40px}
 .about-copy{display:grid;gap:26px;min-width:0}
 .about-copy .lbl{display:flex;justify-content:space-between;color:var(--mute-i);gap:16px;flex-wrap:wrap}

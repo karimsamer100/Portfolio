@@ -1,0 +1,10 @@
+// Cloudflare Workers deploy: serves the Vite build in dist/ as static assets.
+// Cloudflare runs `npm run build`, then `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "karimsamer",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

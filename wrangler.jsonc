@@ -2,7 +2,7 @@
 // Cloudflare runs `npm run build`, then `npx wrangler deploy`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "karimsamer",
+  "name": "portfolio",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist"
